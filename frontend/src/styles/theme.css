@@ -1,0 +1,46 @@
+:root{
+  --bg:#0e1111;--card:#121619;--elev:#141a1d;--text:#e6f1ee;--muted:#a8b5b0;
+  --green:#2ecc71;--green-600:#22c55e;--green-700:#16a34a;--accent:#6ee7b7;--red:#ef4444;--yellow:#f59e0b;
+  --ring:0 0 0 3px color-mix(in oklab, var(--green) 30%, transparent);
+  --shadow:0 10px 30px -12px rgba(0,0,0,.5);--radius:14px;--gap:14px;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:linear-gradient(180deg,#0c1111,#0a0e10 50%,#0b0f10);color:var(--text);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Inter,Arial}
+a{color:inherit;text-decoration:none}
+.container{max-width:1080px;margin:0 auto;padding:20px}
+.grid{display:grid;gap:var(--gap)}
+.grid.cards{grid-template-columns:1fr}
+@media(min-width:700px){.grid.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:linear-gradient(180deg,var(--card),#0f1416 60%,#0e1315);border:1px solid rgba(255,255,255,.05);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;transition:transform .24s, box-shadow .24s, border-color .24s}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 36px -14px rgba(0,0,0,.6);border-color:rgba(110,231,183,.14)}
+.card-header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.card-title{font-weight:600;font-size:16px}
+.card-body{padding:18px}
+.card-actions{display:flex;gap:10px;padding:0 18px 18px}
+.btn{background:linear-gradient(180deg,var(--green),var(--green-600));color:#08110e;border:none;border-radius:12px;padding:12px 14px;font-weight:600;cursor:pointer;transition:filter .2s, transform .08s}
+.btn:hover{filter:saturate(110%) brightness(1.02)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--text)}
+.btn.danger{background:linear-gradient(180deg,#ef4444,#dc2626);color:#fff}
+.input,.select,.textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#0f1416,#0c1012);color:var(--text);outline:none;transition:border-color .2s, box-shadow .2s}
+.textarea{min-height:110px;resize:vertical}
+.input:focus,.select:focus,.textarea:focus{border-color:rgba(110,231,183,.2);box-shadow:var(--ring)}
+.kbd{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(46,204,113,.12);color:#a8ffcf;border:1px solid rgba(46,204,113,.28);padding:6px 10px;border-radius:999px}
+.row{display:flex;gap:var(--gap);align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center}
+.toolbar{position:sticky;top:0;background:rgba(11,15,16,.74);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+.hero{padding:64px 0;background:radial-gradient(600px 160px at 20% -20%,rgba(110,231,183,.15),transparent 50%),radial-gradient(500px 200px at 80% 0%,rgba(56,189,248,.12),transparent 50%);text-align:center}
+.hero h1{font-size:36px;margin:0 0 10px}
+.hero p{color:var(--muted);margin:0 0 20px}
+.chat{display:grid;grid-template-rows:auto 1fr auto;height:72vh;border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0f1416,#0e1214)}
+.chat-header{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.chat-body{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:72%;padding:10px 12px;border-radius:14px;line-height:1.35}
+.msg.me{align-self:flex-end;background:linear-gradient(180deg,var(--green),var(--green-600));color:#092115}
+.msg.other{align-self:flex-start;background:#11161a;border:1px solid rgba(255,255,255,.06)}
+.msg .meta{font-size:12px;opacity:.7;margin-top:6px}
+.chat-input{display:flex;gap:10px;padding:10px;border-top:1px solid rgba(255,255,255,.06);background:#0d1214}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,#1d2630,#141a1f);border:1px solid rgba(255,255,255,.06)}
